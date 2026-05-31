@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Apex Institute of Agriculture and Research — Ranpur, Kota</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Noto+Sans+Devanagari:wght@400;600;700&family=Barlow:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --green-dark: #1a4731;
+      --green-mid: #2d6a4f;
+      --green-light: #52b788;
+      --gold: #d4a017;
+      --gold-light: #f0c040;
+      --cream: #faf7f0;
+      --white: #ffffff;
+      --text-dark: #1a1a2e;
+      --text-mid: #3a3a5c;
+      --blue-accent: #1e6091;
+      --blue-light: #e8f4f8;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Barlow', 'Noto Sans Devanagari', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(26, 71, 49, 0.97);
+      backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0.8rem 2rem;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+    .nav-brand {
+      display: flex; align-items: center; gap: 0.8rem;
+      text-decoration: none;
+    }
+    .nav-logo {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; font-weight: 900; color: var(--green-dark);
+    }
+    .nav-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; font-weight: 700; color: var(--white);
+      line-height: 1.2;
+    }
+    .nav-title span { display: block; font-size: 0.65rem; font-weight: 300; color: var(--green-light); font-family: 'Barlow', sans-serif; letter-spacing: 1px; }
+    .nav-links {
+      display: flex; gap: 1.5rem; list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.85); text-decoration: none;
+      font-size: 0.85rem; font-weight: 600; letter-spacing: 0.5px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--green-dark) 0%, #0f2d1e 50%, #1a4731 100%);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden; padding-top: 70px;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: 
+        radial-gradient(ellipse at 20% 50%, rgba(82,183,136,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(212,160,23,0.1) 0%, transparent 50%);
+    }
+    /* Decorative leaf pattern */
+    .hero::after {
+      content: '';
+      position: absolute; right: -100px; top: -100px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(82,183,136,0.08) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; max-width: 1200px; width: 90%;
+      position: relative; z-index: 2; align-items: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(212,160,23,0.15);
+      border: 1px solid rgba(212,160,23,0.4);
+      color: var(--gold-light);
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 2px;
+      padding: 0.4rem 1rem; border-radius: 20px;
+      margin-bottom: 1.5rem; text-transform: uppercase;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 900; color: var(--white);
+      line-height: 1.15; margin-bottom: 0.8rem;
+    }
+    .hero h1 em {
+      font-style: normal; color: var(--green-light);
+    }
+    .hero-location {
+      color: rgba(255,255,255,0.6); font-size: 0.9rem;
+      margin-bottom: 1rem; font-weight: 300;
+    }
+    .hero-tagline {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      color: rgba(255,255,255,0.85); font-size: 1rem;
+      line-height: 1.8; margin-bottom: 2rem;
+      border-left: 3px solid var(--gold); padding-left: 1rem;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--green-dark); font-weight: 700;
+      padding: 0.8rem 1.8rem; border-radius: 6px;
+      text-decoration: none; font-size: 0.9rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(212,160,23,0.4); }
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,0.4); color: var(--white);
+      padding: 0.8rem 1.8rem; border-radius: 6px;
+      text-decoration: none; font-size: 0.9rem; font-weight: 600;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--green-light); color: var(--green-light); }
+
+    .hero-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px; padding: 2rem;
+      backdrop-filter: blur(10px);
+    }
+    .hero-card-title {
+      color: var(--gold-light); font-size: 0.75rem;
+      font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .stat-item {
+      background: rgba(255,255,255,0.06);
+      border-radius: 10px; padding: 1.2rem;
+      text-align: center;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem; font-weight: 900; color: var(--green-light);
+    }
+    .stat-label { color: rgba(255,255,255,0.6); font-size: 0.75rem; margin-top: 0.3rem; }
+    .affiliation-badge {
+      margin-top: 1.5rem; padding: 1rem;
+      background: rgba(212,160,23,0.1);
+      border-radius: 10px; border: 1px solid rgba(212,160,23,0.2);
+      text-align: center;
+    }
+    .affiliation-badge p { color: rgba(255,255,255,0.7); font-size: 0.8rem; }
+    .affiliation-badge strong { color: var(--gold-light); }
+
+    /* ── SECTION COMMON ── */
+    section { padding: 5rem 2rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-tag {
+      display: inline-block;
+      background: var(--blue-light); color: var(--blue-accent);
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px;
+      padding: 0.35rem 0.9rem; border-radius: 20px;
+      text-transform: uppercase; margin-bottom: 1rem;
+    }
+    .section-tag.green { background: rgba(82,183,136,0.12); color: var(--green-mid); }
+    .section-tag.gold { background: rgba(212,160,23,0.12); color: #a07010; }
+    h2.section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 900; color: var(--text-dark);
+      line-height: 1.2; margin-bottom: 0.8rem;
+    }
+    h2.section-title .hindi {
+      font-family: 'Noto Sans Devanagari', serif;
+    }
+    .section-desc {
+      color: var(--text-mid); font-size: 1rem;
+      line-height: 1.8; max-width: 720px; margin-bottom: 3rem;
+    }
+
+    /* ── LEADERSHIP ── */
+    #leadership { background: var(--white); }
+    .leaders-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+    }
+    .leader-card {
+      border: 1px solid #e8e8e8; border-radius: 16px;
+      padding: 2.5rem; text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .leader-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--green-mid), var(--green-light));
+    }
+    .leader-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+    .leader-avatar {
+      width: 150px; height: 150px; border-radius: 12px;
+      background: linear-gradient(135deg, #c8e6c9, #a5d6a7);
+      margin: 0 auto 1.5rem;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.5rem; border: 4px solid var(--green-light);
+      overflow: hidden;
+    }
+    .leader-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .leader-role {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--green-mid);
+      margin-bottom: 0.3rem;
+    }
+    .leader-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 700; color: var(--text-dark);
+      margin-bottom: 1rem;
+    }
+    .leader-desc {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      color: var(--text-mid); font-size: 0.9rem; line-height: 1.7;
+    }
+
+    /* ── FACILITIES ── */
+    #facilities { background: linear-gradient(180deg, #f0f8f4 0%, var(--cream) 100%); }
+    .facilities-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+    }
+    .facility-card {
+      background: var(--white); border-radius: 16px;
+      overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .facility-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,0.12); }
+    .facility-img {
+      height: 180px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+    }
+    .facility-img.poly { background: linear-gradient(135deg, #d4edda, #a8d5b5); }
+    .facility-img.hydro { background: linear-gradient(135deg, #cce5ff, #9ecfff); }
+    .facility-img.vermi { background: linear-gradient(135deg, #fff3cd, #ffd966); }
+    .facility-body { padding: 1.5rem; }
+    .facility-name {
+      font-weight: 700; font-size: 1rem; color: var(--text-dark);
+      margin-bottom: 0.5rem;
+    }
+    .facility-name span {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      font-weight: 400; color: var(--text-mid);
+    }
+    .facility-desc {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      color: var(--text-mid); font-size: 0.85rem; line-height: 1.7;
+    }
+
+    /* ── FACULTY ── */
+    #faculty {
+      background: linear-gradient(180deg, #f0f8f4, var(--cream));
+    }
+    .faculty-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .faculty-card {
+      background: var(--white);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .faculty-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    }
+    .faculty-avatar {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(135deg, var(--green-mid), var(--blue-accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      overflow: hidden;
+    }
+    .faculty-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .faculty-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin: 0;
+    }
+    .faculty-card-body {
+      padding: 1.5rem;
+    }
+    .faculty-role {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--green-mid);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.5rem;
+    }
+    .faculty-desc {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      font-size: 0.8rem;
+      color: var(--text-mid);
+      line-height: 1.6;
+    }
+
+    /* ── EVENTS ── */
+    #events { background: var(--white); }
+    .event-card {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem;
+      align-items: center;
+      background: linear-gradient(135deg, #f8fffe, #e8f7ef);
+      border: 1px solid #c8e6d0; border-radius: 20px;
+      padding: 3rem; margin-bottom: 2rem;
+    }
+    .event-img-placeholder {
+      height: 280px; border-radius: 12px;
+      background: linear-gradient(135deg, #ff9a9e, #fecfef, #ffecd2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+      overflow: hidden;
+    }
+    .event-img-placeholder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .event-tag {
+      display: inline-block; background: var(--green-mid); color: white;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 1px;
+      padding: 0.3rem 0.8rem; border-radius: 4px;
+      margin-bottom: 1rem; text-transform: uppercase;
+    }
+    .event-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; font-weight: 700; color: var(--text-dark);
+      margin-bottom: 1rem;
+    }
+    .event-desc {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      color: var(--text-mid); font-size: 0.9rem;
+      line-height: 1.8; margin-bottom: 1.5rem;
+    }
+    .event-meta {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+    }
+    .meta-box {
+      background: var(--white); border-radius: 10px;
+      padding: 0.8rem 1.2rem; border: 1px solid #d0e8d8;
+    }
+    .meta-box .label { font-size: 0.7rem; color: var(--text-mid); margin-bottom: 0.2rem; }
+    .meta-box .value { font-weight: 700; color: var(--text-dark); font-size: 0.9rem; }
+    .meta-year {
+      background: var(--green-dark); color: white;
+      border-radius: 10px; padding: 0.8rem 1.5rem;
+      text-align: center;
+    }
+    .meta-year .year-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem; font-weight: 900;
+    }
+
+    /* ── SOCIAL ── */
+    #social { background: linear-gradient(180deg, #f0f8f4, var(--cream)); }
+    .social-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .social-card {
+      background: var(--white); border-radius: 16px;
+      overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    }
+    .social-card-header {
+      padding: 1.8rem; border-bottom: 1px solid #eee;
+    }
+    .social-event-title {
+      font-weight: 700; font-size: 1.1rem; color: var(--text-dark);
+      margin-bottom: 0.3rem;
+    }
+    .social-date { color: var(--green-mid); font-size: 0.8rem; font-weight: 600; }
+    .social-imgs {
+      display: grid; grid-template-columns: 1fr 1fr;
+      height: 160px;
+    }
+    .social-img-box {
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+      overflow: hidden;
+      position: relative;
+    }
+    .social-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .social-img-box.soil { background: linear-gradient(135deg, #8d6e2f22, #c4a26022); }
+    .social-img-box.blood { background: linear-gradient(135deg, #c6283222, #ef535322); }
+    .social-body {
+      padding: 1.5rem;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      color: var(--text-mid); font-size: 0.88rem; line-height: 1.7;
+    }
+
+    /* ── WALL OF FAME ── */
+    #fame { background: var(--green-dark); color: var(--white); }
+    #fame .section-title { color: var(--white); }
+    #fame .section-desc { color: rgba(255,255,255,0.75); }
+    .fame-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .fame-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 16px; padding: 2rem;
+      position: relative; overflow: hidden;
+      transition: transform 0.3s;
+    }
+    .fame-card:hover { transform: translateY(-4px); }
+    .fame-rank {
+      position: absolute; top: 1.2rem; right: 1.2rem;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--green-dark); font-weight: 900; font-size: 1rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .fame-avatar {
+      width: 100%; height: 140px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold-light), #40916c);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; margin-bottom: 1rem;
+      overflow: hidden;
+    }
+    .fame-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .fame-name { font-weight: 700; font-size: 1.1rem; margin-bottom: 0.3rem; }
+    .fame-course { color: rgba(255,255,255,0.6); font-size: 0.8rem; margin-bottom: 1rem; }
+    .fame-ogpa {
+      display: inline-block;
+      background: rgba(82,183,136,0.2); color: var(--green-light);
+      border: 1px solid rgba(82,183,136,0.3);
+      font-size: 0.85rem; font-weight: 700;
+      padding: 0.3rem 0.8rem; border-radius: 6px; margin-bottom: 1rem;
+    }
+    .fame-desc {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      color: rgba(255,255,255,0.65); font-size: 0.83rem; line-height: 1.6;
+    }
+    .fame-note {
+      margin-top: 2rem; padding: 1.2rem 1.5rem;
+      background: rgba(212,160,23,0.12);
+      border: 1px solid rgba(212,160,23,0.25);
+      border-radius: 10px; color: var(--gold-light);
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      font-size: 0.9rem; text-align: center;
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--white); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+    .contact-box {
+      background: var(--green-dark); border-radius: 16px;
+      padding: 2.5rem; color: var(--white);
+    }
+    .contact-box h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; margin-bottom: 2rem; color: var(--gold-light);
+    }
+    .contact-item { margin-bottom: 1.8rem; }
+    .contact-item .ci-label {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px;
+      text-transform: uppercase; color: var(--green-light);
+      margin-bottom: 0.4rem;
+    }
+    .contact-item .ci-val {
+      color: rgba(255,255,255,0.9); font-size: 0.95rem; line-height: 1.5;
+    }
+    .contact-item .ci-val a { color: var(--gold-light); text-decoration: none; }
+    .contact-divider { border: none; border-top: 1px solid rgba(255,255,255,0.1); margin: 1rem 0; }
+    .disclaimer {
+      margin-top: 1.5rem; padding: 1rem;
+      background: rgba(212,160,23,0.1); border-radius: 8px;
+      font-size: 0.8rem; color: rgba(255,255,255,0.65);
+      border: 1px solid rgba(212,160,23,0.2);
+    }
+    .contact-info-right h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem; margin-bottom: 1rem; color: var(--text-dark);
+    }
+    .contact-info-right .intro-text {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      color: var(--text-mid); line-height: 1.8; margin-bottom: 2rem;
+    }
+    .contact-options { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-option {
+      display: flex; align-items: flex-start; gap: 1rem;
+      padding: 1.2rem; background: #f8f9fa; border-radius: 10px;
+    }
+    .contact-option .arrow { color: var(--green-mid); font-size: 1.1rem; margin-top: 0.1rem; }
+    .contact-option .opt-title {
+      font-weight: 700; color: var(--text-dark); font-size: 0.95rem;
+    }
+    .contact-option .opt-desc {
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      color: var(--text-mid); font-size: 0.85rem; line-height: 1.6;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0f2d1e; color: rgba(255,255,255,0.6);
+      text-align: center; padding: 2rem;
+      font-size: 0.8rem; line-height: 1.8;
+    }
+    footer strong { color: var(--green-light); }
+    footer a { color: var(--gold-light); text-decoration: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 0.7rem 1rem; }
+      .nav-links { display: none; }
+      .hero-grid { grid-template-columns: 1fr; gap: 2rem; text-align: center; }
+      .hero-tagline { text-align: left; }
+      .hero-btns { justify-content: center; }
+      .leaders-grid { grid-template-columns: 1fr; }
+      .facilities-grid { grid-template-columns: 1fr; }
+      .event-card { grid-template-columns: 1fr; gap: 1.5rem; }
+      .social-grid { grid-template-columns: 1fr; }
+      .fame-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      section { padding: 3rem 1.2rem; }
+    }
+    @media (max-width: 480px) {
+      .stat-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-brand">
+    <div class="nav-logo">🌾</div>
+    <div class="nav-title">
+      Apex Institute
+      <span>of Agriculture and Research</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#leadership">Leadership</a></li>
+    <li><a href="#facilities">Facilities</a></li>
+    <li><a href="#events">Events</a></li>
+    <li><a href="#fame">Wall of Fame</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid">
+    <div class="hero-content">
+      <div class="hero-badge">🌱 Apex University Approved</div>
+      <h1>Apex Institute of <em>Agriculture</em> and Research</h1>
+      <p class="hero-location">📍 Ranpur, Kota (Rajasthan) — Approved by Apex University, Jaipur</p>
+      <p class="hero-tagline">
+        कृषि के क्षेत्र में व्यावहारिक ज्ञान और आधुनिक तकनीकों के माध्यम से छात्रों के भविष्य को उज्ज्वल बनाने के लिए समर्पित अग्रणी संस्थान।
+      </p>
+      <div class="hero-btns">
+        <a href="#facilities" class="btn-primary">🌿 Agri. Programmes</a>
+        <a href="https://apexedu.org" target="_blank" class="btn-outline">AU Kota →</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <p class="hero-card-title">🏛️ Institute at a Glance</p>
+      <div class="stat-grid">
+        <div class="stat-item">
+          <div class="stat-num">B.Sc.</div>
+          <div class="stat-label">Agriculture Programme</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">4 yr</div>
+          <div class="stat-label">Duration</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">2024</div>
+          <div class="stat-label">Active Batch</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">8.5+</div>
+          <div class="stat-label">Top OGPA</div>
+        </div>
+      </div>
+      <div class="affiliation-badge">
+        <p>Affiliated & Approved under</p>
+        <strong>Apex University, Jaipur</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section id="leadership">
+  <div class="section-inner">
+    <span class="section-tag">हमारे नेतृत्व</span>
+    <h2 class="section-title">Our Leadership <span class="hindi">(हमारे मार्गदर्शक)</span></h2>
+    <p class="section-desc">
+      Apex Institute of Agriculture and Research को दो दूरदर्शी व्यक्तित्वों के नेतृत्व में एक उत्कृष्ट शैक्षणिक संस्थान के रूप में विकसित किया गया है। हमारे Managing Director और Principal सर का मार्गदर्शन, अनुभव और दृष्टि हमारे छात्रों को कृषि क्षेत्र में सफलता की ओर अग्रसर करती है।
+    </p>
+
+    <div class="leaders-grid">
+      <div class="leader-card">
+        <div class="leader-avatar">
+          <img src="./images/leadership/md-sir.jpg" alt="MD Sir" onerror="this.style.display='none';">
+        </div>
+        <div class="leader-role">Managing Director (MD Sir)</div>
+        <div class="leader-name">Mr. Mahesh Gautam</div>
+        <p class="leader-desc">
+          हमारे संस्थान की रणनीतिक दिशा और दीर्घकालिक विकास के लिए जिम्मेदार। MD सर का अनुभव और दूरदर्शिता हमारे संस्थान को कृषि शिक्षा में एक मानक संस्थान बनाने की नींव रखती है।
+        </p>
+      </div>
+      <div class="leader-card">
+        <div class="leader-avatar">
+          <img src="./images/leadership/principal-sir.jpg" alt="Principal Sir" onerror="this.style.display='none';">
+        </div>
+        <div class="leader-role">Principal Sir</div>
+        <div class="leader-name">Dr. V. K. Boyal</div>
+        <p class="leader-desc">
+          शैक्षणिक उत्कृष्टता और छात्र विकास के प्रमुख मार्गदर्शक। Principal सर का शैक्षणिक अनुभव और छात्र-केंद्रित दृष्टिकोण हमारे पाठ्यक्रम और शैक्षणिक वातावरण को सतत बेहतर बनाने में सहायक है।
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACILITIES -->
+<section id="facilities">
+  <div class="section-inner">
+    <span class="section-tag green">आधुनिक सुविधा</span>
+    <h2 class="section-title">Modern Agricultural Facilities <span class="hindi">(आधुनिक कृषि सुविधाएं)</span></h2>
+    <p class="section-desc">
+      हमारा संस्थान छात्रों को सैद्धांतिक ज्ञान के साथ-साथ व्यावहारिक अनुभव प्रदान करने के लिए अत्याधुनिक कृषि सुविधाओं से लैस है। ये सुविधाएँ छात्रों को आधुनिक खेती की तकनीकों को सीखने और समझने का अवसर देती हैं।
+    </p>
+
+    <div class="facilities-grid">
+      <div class="facility-card">
+        <div class="facility-img poly">🏡</div>
+        <div class="facility-body">
+          <div class="facility-name">Polyhouse Unit <span>(पॉलीहाउस)</span></div>
+          <p class="facility-desc">
+            छात्रों को नियंत्रित वातावरण (Controlled Environment) में बेमौसम फसलों और संरक्षित खेती (Protected Cultivation) का व्यावहारिक अनुभव देने के लिए आधुनिक पॉली हाउस। यहाँ छात्र तापमान, आर्द्रता और प्रकाश को नियंत्रित करके वर्ष भर फसल उत्पादन की तकनीक सीखते हैं।
+          </p>
+        </div>
+      </div>
+
+      <div class="facility-card">
+        <div class="facility-img hydro">💧</div>
+        <div class="facility-body">
+          <div class="facility-name">Hydroponics System <span>(हाइड्राफोनिक)</span></div>
+          <p class="facility-desc">
+            बिना मिट्टी के केवल पानी और पोषक तत्वों के सहारे आधुनिक खेती (Soilless Farming) सीखने के लिए कॉलेज का उन्नत हाइड्रोपोनिक सेटअप। यह तकनीक कम जगह और कम पानी में अधिक उत्पादन का एक आधुनिक तरीका है।
+          </p>
+        </div>
+      </div>
+
+      <div class="facility-card">
+        <div class="facility-img vermi">🌿</div>
+        <div class="facility-body">
+          <div class="facility-name">Vermicompost Unit <span>(वर्मी कम्पोस्ट)</span></div>
+          <p class="facility-desc">
+            जैविक खेती (Organic Farming) को बढ़ावा देने के लिए हमारे पास एक क्रियाशील केंचुआ खाद यूनिट है, जहाँ छात्र व्यावहारिक रूप से उच्च गुणवत्ता वाली खाद बनाना सीखते हैं। यह पर्यावरण-अनुकूल खेती का एक प्रभावी तरीका है।
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACULTY -->
+<section id="faculty">
+  <div class="section-inner">
+    <span class="section-tag green">हमारे शिक्षक</span>
+    <h2 class="section-title">Best Agriculture Faculties <span class="hindi">(सर्वश्रेष्ठ कृषि संकाय)</span></h2>
+    <p class="section-desc">
+      Apex Institute के अनुभवी और योग्य शिक्षकों की टीम जो छात्रों को सर्वोत्तम कृषि शिक्षा प्रदान करती है।
+    </p>
+
+    <div class="faculty-grid">
+      <div class="faculty-card">
+        <div class="faculty-avatar">
+          <img src="./images/teachers/dr-vk-boyal.jpg" alt="Dr. V.K. Boyal Sir" onerror="this.parentElement.textContent='👨‍🏫'">
+        </div>
+        <div class="faculty-card-body">
+          <h3>Dr. V.K. Boyal Sir</h3>
+          <div class="faculty-role">Principal</div>
+          <div class="faculty-desc">M.Sc. Horticulture | शैक्षणिक उत्कृष्टता</div>
+        </div>
+      </div>
+
+      <div class="faculty-card">
+        <div class="faculty-avatar">
+          <img src="./images/teachers/dr-rajendra.jpg" alt="Dr. Rajendra Sir" onerror="this.parentElement.textContent='👨‍🏫'">
+        </div>
+        <div class="faculty-card-body">
+          <h3>Dr. Rajendra Sir</h3>
+          <div class="faculty-role">Senior Faculty</div>
+          <div class="faculty-desc">P.hd. Entomology | कीट प्रबंधन</div>
+        </div>
+      </div>
+
+      <div class="faculty-card">
+        <div class="faculty-avatar">
+          <img src="./images/teachers/dr-laxman.jpg" alt="Dr. Laxman Sir" onerror="this.parentElement.textContent='👨‍🏫'">
+        </div>
+        <div class="faculty-card-body">
+          <h3>Dr. Laxman Sir</h3>
+          <div class="faculty-role">Senior Faculty</div>
+          <div class="faculty-desc">P.hd. Soil Science | मृदा विज्ञान</div>
+        </div>
+      </div>
+
+      <div class="faculty-card">
+        <div class="faculty-avatar">
+          <img src="./images/teachers/dr-vinutha.jpg" alt="Dr. Vinutha Mem" onerror="this.parentElement.textContent='👩‍🏫'">
+        </div>
+        <div class="faculty-card-body">
+          <h3>Dr. Vinutha Mem</h3>
+          <div class="faculty-role">Senior Faculty</div>
+          <div class="faculty-desc">P.hd. GPB | आनुवंशिकी</div>
+        </div>
+      </div>
+
+      <div class="faculty-card">
+        <div class="faculty-avatar">
+          <img src="./images/teachers/dr-prerna.jpg" alt="Dr. Prerna Mem" onerror="this.parentElement.textContent='👩‍🏫'">
+        </div>
+        <div class="faculty-card-body">
+          <h3>Dr. Prerna Mem</h3>
+          <div class="faculty-role">Senior Faculty</div>
+          <div class="faculty-desc">P.hd. Horticulture | बागवानी</div>
+        </div>
+      </div>
+
+      <div class="faculty-card">
+        <div class="faculty-avatar">
+          <img src="./images/teachers/deepak-sir.jpg" alt="Mr. Deepak Sir" onerror="this.parentElement.textContent='👨‍🏫'">
+        </div>
+        <div class="faculty-card-body">
+          <h3>Mr. Deepak Sir</h3>
+          <div class="faculty-role">Faculty</div>
+          <div class="faculty-desc">M.Sc. GPB (BHU) | फसल उत्पादन</div>
+        </div>
+      </div>
+
+      <div class="faculty-card">
+        <div class="faculty-avatar">
+          <img src="./images/teachers/satish-sir.jpg" alt="Mr. Satish Sir" onerror="this.parentElement.textContent='👨‍🏫'">
+        </div>
+        <div class="faculty-card-body">
+          <h3>Mr. Satish Sir</h3>
+          <div class="faculty-role">Faculty</div>
+          <div class="faculty-desc">M.Sc. GPB | आनुवंशिकी</div>
+        </div>
+      </div>
+
+      <div class="faculty-card">
+        <div class="faculty-avatar">
+          <img src="./images/teachers/anil-sir.jpg" alt="Mr. Anil Sir" onerror="this.parentElement.textContent='👨‍🏫'">
+        </div>
+        <div class="faculty-card-body">
+          <h3>Mr. Anil Sir</h3>
+          <div class="faculty-role">Faculty</div>
+          <div class="faculty-desc">M.Sc. Agronomy | फसल प्रबंधन</div>
+        </div>
+      </div>
+
+      <div class="faculty-card">
+        <div class="faculty-avatar">
+          <img src="./images/teachers/sundar-sir.jpg" alt="Mr. Sundar Sir" onerror="this.parentElement.textContent='👨‍🏫'">
+        </div>
+        <div class="faculty-card-body">
+          <h3>Mr. Sundar Sir</h3>
+          <div class="faculty-role">Faculty</div>
+          <div class="faculty-desc">M.Sc. Horticulture | बागवानी</div>
+        </div>
+      </div>
+
+      <div class="faculty-card">
+        <div class="faculty-avatar">
+          <img src="./images/teachers/sumit-sir.jpg" alt="Mr. Sumit Sir" onerror="this.parentElement.textContent='👨‍🏫'">
+        </div>
+        <div class="faculty-card-body">
+          <h3>Mr. Sumit Sir</h3>
+          <div class="faculty-role">Faculty</div>
+          <div class="faculty-desc">M.Sc. Extension | विस्तार शिक्षा</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events">
+  <div class="section-inner">
+    <span class="section-tag gold">कैंपस लाइफ 2024</span>
+    <h2 class="section-title">Campus Life & Events 2024 <span class="hindi">(कॉलेज के प्रमुख कार्यक्रम)</span></h2>
+    <p class="section-desc">हमारे कॉलेज में छात्रों के सर्वांगीण विकास के लिए अनेक रोचक कार्यक्रम आयोजित किए जाते हैं।</p>
+
+    <div class="event-card">
+      <div class="event-img-placeholder">
+        <img src="./images/events/freshers-2024.jpg" alt="Freshers Party 2024" onerror="this.style.display='none';">
+      </div>
+      <div>
+        <div class="event-tag">Freshers Party 2024</div>
+        <h3 class="event-title">हरीतिमा 2K24</h3>
+        <p class="event-desc">
+          नए छात्रों के स्वागत के लिए आयोजित भव्य फ्रेशर पार्टी 2024। इस कार्यक्रम में Agriculture University (AU), Kota के माननीय डीन (Dean) सर मुख्य अतिथि (Chief Guest) के रूप में पधारे और छात्रों का मार्गदर्शन किया। इस कार्यक्रम में यदुराज गौड़ को मिस्टर फ्रेशर तथा प्रियंका नागर व ध्वनि भाटी को मिस फ्रेशर बनाया गया।
+        </p>
+        <div class="event-meta">
+          <div class="meta-box">
+            <div class="label">Chief Guest</div>
+            <div class="value">Dr. Virendra Singh Sir</div>
+            <div class="label" style="margin-top:0.3rem">Dean, AU Kota</div>
+          </div>
+          <div class="meta-year">
+            <div class="label" style="color:rgba(255,255,255,0.7);font-size:0.7rem">Year</div>
+            <div class="year-num">2024</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL RESPONSIBILITIES -->
+<section id="social">
+  <div class="section-inner">
+    <span class="section-tag green">सामाजिक व शैक्षणिक गतिविधियां</span>
+    <h2 class="section-title">Academic & Social Responsibilities <span class="hindi">(शैक्षणिक व सामाजिक गतिविधियां)</span></h2>
+    <p class="section-desc">
+      हमारा संस्थान केवल किताबी ज्ञान तक सीमित नहीं है — हम छात्रों को समाज के प्रति उनकी जिम्मेदारियों का भी एहसास दिलाते हैं और वैज्ञानिक दृष्टिकोण विकसित करने में मदद करते हैं।
+    </p>
+
+    <div class="social-grid">
+      <div class="social-card">
+        <div class="social-card-header">
+          <div class="social-event-title">🌍 World Soil Day</div>
+          <div class="social-date">5 December</div>
+        </div>
+        <div class="social-imgs">
+          <div class="social-img-box soil">
+            <img src="./images/events/soil-day-1.jpg" alt="Soil Day 1" onerror="this.style.display='none';">
+          </div>
+          <div class="social-img-box soil">
+            <img src="./images/events/soil-day-2.jpg" alt="Soil Day 2" onerror="this.style.display='none';">
+          </div>
+        </div>
+        <div class="social-body">
+          मृदा दिवस के अवसर पर यूनिवर्सिटी से पधारीं सॉइल साइंस की सीनियर प्रोफेसर ने छात्रों को मिट्टी की जाँच, उसकी सेहत और उर्वरता (Soil Fertility) बनाए रखने के महत्वपूर्ण वैज्ञानिक तरीके सिखाए। इस कार्यक्रम में छात्रों ने मिट्टी के नमूनों का विश्लेषण करना सीखा और जैविक खेती में मिट्टी की भूमिका को गहराई से समझा।
+        </div>
+      </div>
+
+      <div class="social-card">
+        <div class="social-card-header">
+          <div class="social-event-title">🩸 Blood Donation Camp</div>
+          <div class="social-date">रक्त दान शिविर</div>
+        </div>
+        <div class="social-imgs">
+          <div class="social-img-box blood">
+            <img src="./images/events/blood-camp-1.jpg" alt="Blood Camp 1" onerror="this.style.display='none';">
+          </div>
+          <div class="social-img-box blood">
+            <img src="./images/events/blood-camp-2.jpg" alt="Blood Camp 2" onerror="this.style.display='none';">
+          </div>
+        </div>
+        <div class="social-body">
+          कॉलेज द्वारा समाज सेवा के तहत एक विशाल रक्तदान शिविर का आयोजन किया गया, जिसमें हमारे एग्रीकल्चर के छात्रों और स्टाफ ने बढ़-चढ़कर हिस्सा लिया और रिकॉर्ड यूनिट रक्तदान किए। इस शिविर में चिकित्सा विशेषज्ञों ने रक्तदान के महत्व और प्रक्रिया के बारे में जानकारी दी।
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WALL OF FAME -->
+<section id="fame">
+  <div class="section-inner">
+    <span class="section-tag" style="background:rgba(212,160,23,0.15);color:var(--gold-light);">हमारे होनहार छात्र</span>
+    <h2 class="section-title">Wall of Fame — Top Performers <span class="hindi">(4th Year)</span></h2>
+    <p class="section-desc">
+      हमारे संस्थान के चौथे वर्ष के उन उत्कृष्ट छात्रों को सम्मानित करते हुए जिन्होंने अपनी कड़ी मेहनत, समर्पण और शैक्षणिक उत्कृष्टता से खुद को साबित किया है। ये छात्र न केवल अपने OGPA में शीर्ष पर रहे हैं बल्कि व्यावहारिक कृषि ज्ञान और अनुसंधान में भी उत्कृष्ट प्रदर्शन कर रहे हैं।
+    </p>
+
+    <div class="fame-grid">
+      <div class="fame-card">
+        <div class="fame-rank">1</div>
+        <div class="fame-avatar">
+          <img src="./images/students/lakshay-jain.jpg" alt="Lakshay Jain" onerror="this.style.display='none';">
+        </div>
+        <div class="fame-name">Lakshay Jain</div>
+        <div class="fame-course">4th Year — B.Sc. Agriculture</div>
+        <div class="fame-ogpa">OGPA: 8.5/10</div>
+        <p class="fame-desc">इस छात्र ने कृषि विज्ञान, फसल उत्पादन और मिट्टी विज्ञान जैसे विषयों में उत्कृष्ट प्रदर्शन किया है।</p>
+      </div>
+
+      <div class="fame-card">
+        <div class="fame-rank">2</div>
+        <div class="fame-avatar">
+          <img src="./images/students/student-2.jpg" alt="Student 2" onerror="this.style.display='none';">
+        </div>
+        <div class="fame-name">Student Name 2</div>
+        <div class="fame-course">4th Year — B.Sc. Agriculture</div>
+        <div class="fame-ogpa">OGPA: 8.2/10</div>
+        <p class="fame-desc">इस छात्र ने बागवानी, कीट विज्ञान और कृषि अर्थशास्त्र में विशेष रुचि और अच्छे अंक प्राप्त किए हैं।</p>
+      </div>
+
+      <div class="fame-card">
+        <div class="fame-rank">3</div>
+        <div class="fame-avatar">
+          <img src="./images/students/student-3.jpg" alt="Student 3" onerror="this.style.display='none';">
+        </div>
+        <div class="fame-name">Student Name 3</div>
+        <div class="fame-course">4th Year — B.Sc. Agriculture</div>
+        <div class="fame-ogpa">OGPA: 8.0/10</div>
+        <p class="fame-desc">इस छात्र ने पशुपालन, बीज विज्ञान और कृषि जलवायु विज्ञान में लगातार अच्छा प्रदर्शन किया है।</p>
+      </div>
+    </div>
+
+    <div class="fame-note">
+      🏆 इन छात्रों की उपलब्धियाँ पूरे संस्थान के लिए प्रेरणादायी हैं। आने वाले वर्षों में और भी छात्र इस Wall of Fame में अपना नाम दर्ज करेंगे।
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <span class="section-tag">संपर्क करें</span>
+    <h2 class="section-title">Get In Touch <span class="hindi">(पर्क करें)</span></h2>
+
+    <div class="contact-grid">
+      <div class="contact-box">
+        <h3>📋 College Information</h3>
+
+        <div class="contact-item">
+          <div class="ci-label">📍 College Address</div>
+          <div class="ci-val">IPB - 14, RIICO Institutional Area Road,<br>Ranpur, Jhalawar Road,<br>Kota, Rajasthan — 325003</div>
+        </div>
+        <hr class="contact-divider"/>
+
+        <div class="contact-item">
+          <div class="ci-label">📞 Phone Number</div>
+          <div class="ci-val"><a href="tel:07442845078">074428 45078</a></div>
+        </div>
+        <hr class="contact-divider"/>
+
+        <div class="contact-item">
+          <div class="ci-label">🎓 Affiliation</div>
+          <div class="ci-val">Under the aegis of <strong style="color:var(--gold-light)">Apex University, Jaipur</strong></div>
+        </div>
+        <hr class="contact-divider"/>
+
+        <div class="contact-item">
+          <div class="ci-label">🌐 Official Website</div>
+          <div class="ci-val"><a href="https://apexedu.org" target="_blank">apexedu.org</a></div>
+        </div>
+
+        <div class="disclaimer">
+          ⚠️ <strong>Disclaimer:</strong> This website is not official. It is for information purpose only. The original website is <a href="https://apexedu.org" target="_blank" style="color:var(--gold-light)">apexedu.org</a>
+        </div>
+      </div>
+
+      <div class="contact-info-right">
+        <h3>हमसे जुड़ें</h3>
+        <p class="intro-text">
+          Apex Institute of Agriculture and Research में प्रवेश लेने या किसी भी प्रकार की जानकारी के लिए आप हमसे संपर्क कर सकते हैं। हमारी टीम आपकी हर शंका दूर करने के लिए तत्पर है।
+        </p>
+
+        <div class="contact-options">
+          <div class="contact-option">
+            <div class="arrow">→</div>
+            <div>
+              <div class="opt-title">प्रवेश प्रक्रिया</div>
+              <div class="opt-desc">B.Sc. Agriculture कार्यक्रम में प्रवेश के लिए योग्यता और दस्तावेज़ों की जानकारी लें।</div>
+            </div>
+          </div>
+          <div class="contact-option">
+            <div class="arrow">→</div>
+            <div>
+              <div class="opt-title">कैम्पस विजिट</div>
+              <div class="opt-desc">हमारी आधुनिक सुविधाएँ और परिसर देखने के लिए एक बार विजिट जरूर करें।</div>
+            </div>
+          </div>
+          <div class="contact-option">
+            <div class="arrow">→</div>
+            <div>
+              <div class="opt-title">शैक्षणिक सलाह</div>
+              <div class="opt-desc">कृषि करियर और पाठ्यक्रम से जुड़ी किसी भी जानकारी के लिए हमारे विशेषज्ञों से मिलें।</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Apex Institute of Agriculture and Research</strong></p>
+  <p>Ranpur, Kota (Rajasthan) — Approved by Apex University, Jaipur</p>
+  <p style="margin-top:0.5rem">📞 074428 45078 &nbsp;|&nbsp; 🌐 <a href="https://apexedu.org" target="_blank">apexedu.org</a></p>
+  <p style="margin-top:1rem;font-size:0.72rem;opacity:0.5">This is an informational website only. Made with ❤️ by YR Edits</p>
+</footer>
+
+</body>
+</html>
